@@ -1,0 +1,17 @@
+{
+  "name": "music-widget",
+  "version": "1.0.0",
+  "description": "Floating Windows player for SoundCloud and YouTube Music",
+  "author": "Suleiman Alnsour",
+  "main": "main.cjs",
+  "scripts": {"start":"electron .","dist":"electron-builder --win nsis --x64 --publish never"},
+  "dependencies":{"gsap":"3.15.1","lucide":"1.94.0"},
+  "devDependencies":{"electron":"45.8.2","electron-builder":"^26.0.0"},
+  "build":{
+    "appId":"me.suleimanalnsour.musicwidget",
+    "productName":"Music Widget",
+    "files":["main.cjs","music-site.cjs","shelf-artwork.cjs","preload.cjs","ui/**/*","package.json"],
+    "win":{"target":"nsis","signAndEditExecutable":false},
+    "nsis":{"oneClick":true,"perMachine":false,"artifactName":"MusicWidget-Setup.exe"}
+  }
+}
