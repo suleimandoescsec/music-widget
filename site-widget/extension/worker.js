@@ -16,7 +16,6 @@ function eligible(value) {
 }
 
 async function ready(tabId) {
-  if ((await chrome.tabs.get(tabId)).status === 'complete') return;
   await new Promise((resolve, reject) => {
     function cleanup() {
       clearTimeout(timeout);
@@ -76,8 +75,6 @@ async function moveIntoWidget(tabId, token, bounds) {
 
 async function openWidget({url, tabId}) {
   if (!eligible(url)) throw new Error('Choose a website with an HTTP or HTTPS address.');
-  try { await chrome.runtime.sendNativeMessage(host, {action:'ping'}); }
-  catch { throw new Error('Install the Site Widget Windows companion first.'); }
 
   const token = crypto.randomUUID().replaceAll('-', '');
   const saved = (await chrome.storage.local.get('bounds')).bounds ?? {};
@@ -87,6 +84,9 @@ async function openWidget({url, tabId}) {
     bounds.top = saved.top;
   }
   if (tabId != null) {
+    // Check setup before relocating an existing tab.
+    try { await chrome.runtime.sendNativeMessage(host,{action:'ping'}); }
+    catch { throw new Error('Install the Site Widget Windows companion first.'); }
     const moved = await moveIntoWidget(tabId, token, bounds);
     if (moved) return moved;
   }
@@ -96,7 +96,9 @@ async function openWidget({url, tabId}) {
   try {
     [ {id:markerId} ] = await chrome.tabs.query({windowId:widget.id});
     await ready(markerId);
-    const result = await chrome.runtime.sendNativeMessage(host, {action:'pin',token});
+    const result = await chrome.runtime.sendNativeMessage(host,{action:'pin',token}).catch(() => {
+      throw new Error('Install the Site Widget Windows companion first.');
+    });
     if (!result?.ok) throw new Error('Windows could not pin the widget.');
     await trackWidget(widget.id);
     await chrome.tabs.update(markerId,{url});
@@ -150,7 +152,6 @@ chrome.windows.onRemoved.addListener(async id => {
 chrome.runtime.onMessage.addListener((message, sender, reply) => {
   if (sender.url !== chrome.runtime.getURL('popup.html')) return;
   const operation = async () => {
-    if (message.action === 'status') return chrome.runtime.sendNativeMessage(host,{action:'ping'});
     if (message.action === 'current') {
       const [tab] = await chrome.tabs.query({active:true,currentWindow:true});
       return openWidget({url:tab?.url,tabId:tab?.id});

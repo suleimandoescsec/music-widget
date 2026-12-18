@@ -24,6 +24,7 @@
   let level;
   let pointer;
   let bounds;
+  let dragMedia;
   const media = () => document.querySelectorAll('audio, video');
 
   function apply(element) {
@@ -39,7 +40,7 @@
   function setLevel(value) {
     level = value;
     display(value);
-    media().forEach(apply);
+    (dragMedia || media()).forEach(apply);
   }
 
   function show(open) {
@@ -64,18 +65,25 @@
     event.preventDefault();
     pointer = event.pointerId;
     bounds = slider.getBoundingClientRect();
+    dragMedia = new Set(media());
     slider.setPointerCapture(pointer);
     drag(event);
   });
   slider.addEventListener('pointermove',event => { if (pointer === event.pointerId) drag(event); });
   slider.addEventListener('pointerup',event => { if (pointer === event.pointerId) drag(event); });
-  slider.addEventListener('lostpointercapture',() => { pointer = undefined; });
+  slider.addEventListener('lostpointercapture',() => {
+    pointer = undefined;
+    dragMedia = undefined;
+  });
   root.addEventListener('keydown',event => {
     if (event.key === 'Escape' && !slider.hidden) { show(false); toggle.focus(); }
   });
   for (const name of ['play','loadedmetadata']) {
     document.addEventListener(name,({target}) => {
-      if (target instanceof HTMLMediaElement) apply(target);
+      if (target instanceof HTMLMediaElement) {
+        dragMedia?.add(target);
+        apply(target);
+      }
     },true);
   }
 })();

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Site Widget",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Move a signed-in website into a floating Windows widget.",
   "permissions": [
     "activeTab",
