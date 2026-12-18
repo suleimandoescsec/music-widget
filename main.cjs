@@ -11,6 +11,7 @@ const players = new Map();
 const mixes = new Map();
 const lastMixScan = new Map();
 const userMuted = new Set();
+const volumeByService = new Map();
 let audioOwner;
 let widget, timer, saveTimer, polling = false, quitting = false, provider = 'soundcloud', issue = '';
 
@@ -68,6 +69,9 @@ function player(service) {
   players.set(service, window);
   applyAudioGate();
   window.webContents.on('media-started-playing', () => {
+    if (volumeByService.has(service) && allowed(window, service)) {
+      void run(window, control, [service, {type:'volume', volume:volumeByService.get(service)}]).catch(() => {});
+    }
     if (!audioOwner || (window.isVisible() && provider === service)) claimAudio(service);
     else if (audioOwner !== service) pausePlayer(service, window);
     void update();
@@ -118,7 +122,7 @@ function setCompact(enabled) {
   if (enabled && !expandedBounds) {
     expandedBounds = widget.getBounds();
     const width = Math.min(320, expandedBounds.width);
-    const height = 198;
+    const height = 235;
     widget.setMinimumSize(230,160);
     widget.setBounds({x:expandedBounds.x+expandedBounds.width-width,y:expandedBounds.y+expandedBounds.height-height,width,height});
   } else if (!enabled && expandedBounds) {
@@ -178,6 +182,14 @@ async function command(message) {
   if (message.type === 'open') { window.show(); window.focus(); return; }
   if (message.type === 'background') { window.hide(); return; }
   if (message.type === 'mute') { if (!userMuted.delete(service)) userMuted.add(service); applyAudioGate(); void update(); return; }
+  if (message.type === 'volume') {
+    if (!Number.isFinite(message.volume)) return;
+    volumeByService.set(service, Math.max(0, Math.min(1, message.volume)));
+    if (message.volume > 0 && userMuted.delete(service)) applyAudioGate();
+    if (allowed(window, service)) await run(window,control,[service,message],true);
+    void update();
+    return;
+  }
   await window.initialLoad;
   if (window.webContents.isLoading()) await Promise.race([
     new Promise(resolve => window.webContents.once('did-stop-loading',resolve)),
@@ -229,9 +241,9 @@ async function command(message) {
       await window.loadURL(mix.url);
       if (provider === service) issue = (await run(window, playSoundCloudMix, [], true)) || '';
     }
-  } else if (['toggle','previous','next','seek','volume'].includes(message.type)) {
+  } else if (['toggle','previous','next','seek'].includes(message.type)) {
     if (['toggle','previous','next'].includes(message.type)) claimAudio(service);
-    if (message.type === 'volume' && message.volume > 0 && userMuted.delete(service)) applyAudioGate();
+
     await run(window,control,[service,message],true);
     void update();
   }

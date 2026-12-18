@@ -143,7 +143,7 @@ body.compact .glass::after {
     repeating-conic-gradient(rgba(255,255,255,.07) 0% 25%,transparent 0% 50%) 50% / 4px 4px;
 }
 body.compact .backdrop { filter: blur(19px) saturate(1.28) brightness(.72); }
-body.compact .glass > :is(.bar,.volume,.mixes) { display: none; }
+body.compact .glass > :is(.bar,.mixes) { display: none; }
 body.compact .track { gap: 12px; min-height: 54px; }
 body.compact .art { width: 58px; transform: none !important; border-radius: 10px; }
 body.compact .title { font-family: Georgia, serif; font-weight: 500; font-size: 19px; letter-spacing: -.025em; }
@@ -164,7 +164,7 @@ body.compact .transport .lg:not(:disabled) {
 
 @media (max-height: 369px) {
   .glass { gap: 7px; padding-block: 8px; }
-  .volume { display: none; }
+  .volume { gap: 5px; }
 }
 @media (max-width: 260px) { .tiles { gap: 5px; } }
 @media (max-width: 320px) { .seg button { padding-inline: 7px; } .transport { gap: 10px; } }
@@ -212,8 +212,12 @@ body.compact .transport .lg:not(:disabled) {
   background: linear-gradient(150deg, #25262a, #141519 76%);
 }
 .glass.is-empty::after { background: none; }
-.glass.is-empty > :is(.track, .time, .transport, .volume, .backdrop) { display: none; }
+.glass.is-empty > :is(.track, .time, .transport, .backdrop) { display: none; }
 .glass.is-empty .mixes { margin-top: 0; }
 .connect-service { margin-top:12px; padding:7px 10px; border:1px solid var(--line); border-radius:8px; font-size:12px; background:var(--surface); }
 .connect-service:hover { background:var(--surface-hi); }
 button.art, body.compact button.art { cursor: grab; touch-action: none; } button.art:active { cursor: grabbing; }
+
+body.compact .volume { gap: 6px; } 
+body.compact .volume .scrub { height: 26px; } 
+body.compact .volume .mute { height: 28px; }
