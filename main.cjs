@@ -154,7 +154,11 @@ async function command(message) {
   }
   if (message.type === 'resize-stop') { resizeOrigin = undefined; return; }
   if (message.type === 'drag-start') {
-    dragOrigin = {position: widget.getPosition(), cursor: screen.getCursorScreenPoint()};
+    const point = screen.getCursorScreenPoint();
+    dragOrigin = {position:widget.getPosition(),cursor:{
+      x:point.x-(Number.isFinite(message.dx) ? message.dx : 0),
+      y:point.y-(Number.isFinite(message.dy) ? message.dy : 0),
+    }};
     return;
   }
   if (message.type === 'drag-move' && dragOrigin) {

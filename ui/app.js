@@ -247,7 +247,7 @@ card.addEventListener('pointerdown', event => {
 card.addEventListener('pointermove', event => {
   if (event.pointerId !== dragPointer || event.buttons !== 1) return;
   if (!dragging && Math.hypot(event.screenX - dragFrom[0], event.screenY - dragFrom[1]) < 4) return;
-  if (!dragging) { dragging = true; coverWasDragged = true; send('drag-start'); }
+  if (!dragging) { dragging = true; coverWasDragged = true; send('drag-start', {dx:event.screenX-dragFrom[0],dy:event.screenY-dragFrom[1]}); }
   send('drag-move');
 });
 function endDrag(event) {
