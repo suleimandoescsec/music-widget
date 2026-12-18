@@ -1,6 +1,6 @@
 {
   "name": "music-widget",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Floating Windows player for SoundCloud and YouTube Music",
   "author": "Suleiman Alnsour",
   "main": "main.cjs",

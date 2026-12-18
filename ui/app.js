@@ -4,6 +4,30 @@ let lastPlaying, pendingPlayback;
 const levels = new Map();
 let provider = 'soundcloud', state = {}, lastArt = null, lastTrack = '', seekHoldUntil = 0, volume = 0.7;
 
+
+const transport = document.querySelector('.transport');
+const audioPanel = document.querySelector('.volume');
+const audioButton = document.createElement('button');
+audioButton.type = 'button';
+audioButton.className = 'audio-button';
+audioButton.setAttribute('aria-label', 'Audio controls');
+audioButton.setAttribute('aria-expanded', 'false');
+audioPanel.id = 'audioPanel';
+audioPanel.hidden = true;
+audioButton.setAttribute('aria-controls', audioPanel.id);
+audioButton.append($('mute').querySelector('svg').cloneNode(true));
+transport.append(audioButton, audioPanel);
+function showAudio(open) {
+  audioPanel.hidden = !open;
+  audioButton.setAttribute('aria-expanded', String(open));
+}
+audioButton.addEventListener('click', () => showAudio(audioPanel.hidden));
+document.addEventListener('pointerdown', event => {
+  if (!audioPanel.hidden && !audioPanel.contains(event.target) && !audioButton.contains(event.target)) showAudio(false);
+});
+audioPanel.addEventListener('keydown', event => {
+  if (event.key === 'Escape') { showAudio(false); audioButton.focus(); }
+});
 lucide.createIcons();
 
 // Motion: restrained, and zero-duration when the OS asks for reduced motion.
@@ -112,7 +136,7 @@ function setCompact(on) {
 function armIdle() {
   clearTimeout(idleTimer);
   idleTimer = undefined;
-  if (compact || pointerInside || dragging || state.provider !== provider || !state.title || !/^https:\/\//.test(state.artwork || '')) return;
+  if (!audioPanel.hidden || compact || pointerInside || dragging || state.provider !== provider || !state.title || !/^https:\/\//.test(state.artwork || '')) return;
   idleTimer = setTimeout(() => {
     idleTimer = undefined;
     if (!pointerInside && !dragging && !card.matches(':hover')) setCompact(true);

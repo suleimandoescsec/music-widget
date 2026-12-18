@@ -218,6 +218,20 @@ body.compact .transport .lg:not(:disabled) {
 .connect-service:hover { background:var(--surface-hi); }
 button.art, body.compact button.art { cursor: grab; touch-action: none; } button.art:active { cursor: grabbing; }
 
-body.compact .volume { gap: 6px; } 
-body.compact .volume .scrub { height: 26px; } 
-body.compact .volume .mute { height: 28px; }
+/* Audio controls open above the transport without changing the card size. */
+.transport { position: relative; }
+.transport .audio-button {
+  position: absolute; right: 0; width: 34px; height: 34px; padding: 0;
+  opacity: .68; color: var(--fg);
+}
+.transport .audio-button:hover, .audio-button[aria-expanded="true"] { opacity: 1; }
+.audio-button svg { width: 17px; height: 17px; }
+.audio-button.is-muted::after { content: ""; position:absolute; width:18px; height:1px; background:currentColor; transform:rotate(-45deg); }
+.transport .volume {
+  position: absolute; z-index: 3; right: 0; bottom: calc(100% + 5px);
+  width: min(182px, 100%); padding: 3px 9px 3px 4px; border-radius: 12px;
+  background: #292b31; box-shadow: var(--rim), 0 5px 14px #0006;
+}
+.transport .volume[hidden] { display: none; }
+.transport .volume .mute { border-radius: 8px; height: 32px; flex-basis: 32px; }
+.transport .volume .mute svg { width: 16px; height: 16px; }

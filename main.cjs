@@ -122,7 +122,7 @@ function setCompact(enabled) {
   if (enabled && !expandedBounds) {
     expandedBounds = widget.getBounds();
     const width = Math.min(320, expandedBounds.width);
-    const height = 235;
+    const height = 198;
     widget.setMinimumSize(230,160);
     widget.setBounds({x:expandedBounds.x+expandedBounds.width-width,y:expandedBounds.y+expandedBounds.height-height,width,height});
   } else if (!enabled && expandedBounds) {
