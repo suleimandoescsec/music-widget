@@ -1,0 +1,10 @@
+:root { color-scheme: dark; font: 13px system-ui, sans-serif; background: #17191e; color: #f4f4f5; }
+body { width: 280px; margin: 0; padding: 16px; }
+h1 { font-size: 19px; margin: 0 0 14px; }
+button { font: inherit; color: inherit; border: 1px solid #424550; border-radius: 8px; background: #23262e; padding: 9px 8px; cursor: pointer; }
+button:hover, button:focus-visible { background: #343845; }
+button:disabled { opacity: .55; cursor: wait; }
+#current { width: 100%; background: #304262; border-color: #536b94; font-weight: 600; }
+.services { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+#status { margin: 12px 0 0; color: #b9bfcc; }
+#status:empty { display: none; }

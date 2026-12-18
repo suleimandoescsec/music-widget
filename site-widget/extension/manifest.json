@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Site Widget",
+  "version": "0.1.1",
+  "description": "Move a signed-in website into a floating Windows widget.",
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "nativeMessaging",
+    "storage",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "incognito": "not_allowed",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArIU35Dl+j5ltwRJd++VXrxa/nuxhfK0r+aO7SbWMsuOCzYMwJvXHB9y6uneLq8obSzawgWiKin+NpG6Uxu56DZ/HROcmiZk/iLed6X5QArP25jYVjwaU5s4Rz6XXd7cunpRSMHCqnjbwNsGbQxNB+1yhPpW1XqWUKq7qSVhVZw+f7aA43jm7zJGPZca3DhwX7SiZPVwp9Q+07TdrExwhdS280ssdj6bRRGW8NF4yzKwHFvP7+XLM6YanpGbmuIroC05CFMKt3MCI+kQxqvXMHacpP6AYjhsL8d5UYk77b/ZvqZTkX9Ej9PRVC0bR956p50LRGDEZAv4+rdVaJGlz1wIDAQAB",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}
