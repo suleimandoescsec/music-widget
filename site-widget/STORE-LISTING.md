@@ -7,10 +7,12 @@ Open the page you are using in a resizable, always-on-top window. Right-click a 
 ## Permission explanations
 
 - **activeTab** gives temporary access to the tab you choose from the toolbar or context menu.
-- **scripting** temporarily sets the chosen tab's title so the Windows companion can identify its window and pin it. The title is restored after pinning.
+- **scripting** temporarily sets the chosen tab's title so the Windows companion can identify its window and pin it. It also adds the volume control to widgets when the browser grants access. The title is restored after pinning.
 - **contextMenus** provides the right-click actions for pages and links.
 - **nativeMessaging** asks the local Windows companion to check setup or pin the window.
 - **storage** remembers the last widget size and position and tracks widget windows for the session.
+
+Optional site permissions cover the named music services only. The extension requests access to the selected service when launching its shortcut so it can add the volume slider.
 
 The extension executes packaged code. Websites open as ordinary browser pages. Site Widget does not send browsing data or account credentials to a developer service.
 

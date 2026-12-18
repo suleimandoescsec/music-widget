@@ -36,6 +36,10 @@ async function ready(tabId) {
   });
 }
 
+function addAudioControl(tabId) {
+  return chrome.scripting.executeScript({target:{tabId},files:['audio-control.js']}).catch(() => {});
+}
+
 async function trackWidget(id) {
   const {widgets = []} = await chrome.storage.session.get('widgets');
   await chrome.storage.session.set({widgets:[...new Set([...widgets,id])]});
@@ -63,6 +67,7 @@ async function moveIntoWidget(tabId, token, bounds) {
     const result = await chrome.runtime.sendNativeMessage(host,{action:'pin',token});
     if (!result?.ok) throw new Error('The tab moved to a separate window, but Windows could not pin it.');
     await trackWidget(popup.id);
+    void addAudioControl(tabId);
     return {ok:true};
   } finally {
     await chrome.scripting.executeScript({target,func:restoreTab,args:[title,marked[0].result]}).catch(() => {});
@@ -93,8 +98,8 @@ async function openWidget({url, tabId}) {
     await ready(markerId);
     const result = await chrome.runtime.sendNativeMessage(host, {action:'pin',token});
     if (!result?.ok) throw new Error('Windows could not pin the widget.');
-    await chrome.tabs.update(markerId,{url});
     await trackWidget(widget.id);
+    await chrome.tabs.update(markerId,{url});
     return {ok:true};
   } catch (error) {
     const markerTab = markerId == null ? null : await chrome.tabs.get(markerId).catch(() => null);
@@ -122,6 +127,12 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
   if (info.menuItemId !== menu && info.menuItemId !== linkMenu) return;
   const args = info.menuItemId === menu ? {url:info.pageUrl,tabId:tab?.id} : {url:info.linkUrl};
   void openWidget(args).catch(report);
+});
+
+chrome.tabs.onUpdated.addListener(async (id, change, tab) => {
+  if (change.status !== 'complete' || !eligible(tab.url)) return;
+  const {widgets = []} = await chrome.storage.session.get('widgets');
+  if (widgets.includes(tab.windowId)) void addAudioControl(id);
 });
 
 chrome.windows.onBoundsChanged.addListener(async window => {

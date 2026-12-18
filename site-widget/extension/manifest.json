@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Site Widget",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Move a signed-in website into a floating Windows widget.",
   "permissions": [
     "activeTab",
@@ -29,5 +29,13 @@
     "32": "icons/32.png",
     "48": "icons/48.png",
     "128": "icons/128.png"
-  }
+  },
+  "optional_host_permissions": [
+    "https://open.spotify.com/*",
+    "https://music.apple.com/*",
+    "https://music.youtube.com/*",
+    "https://soundcloud.com/*",
+    "https://play.anghami.com/*",
+    "https://www.youtube.com/*"
+  ]
 }

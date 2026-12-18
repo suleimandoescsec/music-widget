@@ -12,6 +12,9 @@ for (const button of buttons) {
     buttons.forEach(item => item.disabled = true);
     status.textContent = 'Opening widget…';
     try {
+      if (button.dataset.origin) {
+        await chrome.permissions.request({origins:[button.dataset.origin]}).catch(() => false);
+      }
       const response = await chrome.runtime.sendMessage(button.dataset.service
         ? {action:'service',service:button.dataset.service} : {action:'current'});
       if (!response?.ok) throw new Error(response?.error || 'Could not open the widget.');
